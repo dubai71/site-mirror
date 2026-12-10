@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site Mirror Cloner</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <div class="header">
+          <div>
+            <p class="eyebrow">Clone local verificavel</p>
+            <h1>Espelhar site por hash normalizado</h1>
+          </div>
+          <span class="status" id="status">Pronto</span>
+        </div>
+
+        <form id="clone-form" class="form">
+          <label for="url">URL do site</label>
+          <div class="input-row">
+            <input id="url" name="url" type="url" placeholder="https://exemplo.com" required>
+            <button type="submit">Espelhar</button>
+          </div>
+        </form>
+
+        <div class="progress" aria-label="Progresso">
+          <div id="bar"></div>
+        </div>
+
+        <section class="result-grid">
+          <div class="metric">
+            <span>Hash remoto</span>
+            <strong id="remote-hash">-</strong>
+          </div>
+          <div class="metric">
+            <span>Hash local</span>
+            <strong id="local-hash">-</strong>
+          </div>
+          <div class="metric">
+            <span>Assets baixados</span>
+            <strong id="asset-count">-</strong>
+          </div>
+          <div class="metric">
+            <span>Divergencia real</span>
+            <strong id="divergence">-</strong>
+          </div>
+        </section>
+
+        <section class="log-wrap">
+          <div class="section-title">
+            <h2>Verificacao</h2>
+            <a id="download" class="download disabled" href="#" aria-disabled="true">Baixar ZIP</a>
+          </div>
+          <ol id="log" class="log"></ol>
+          <pre id="diff" class="diff" hidden></pre>
+        </section>
+
+        <section class="preview-section" id="preview-section" hidden>
+          <div class="section-title">
+            <h2>Comparacao visual</h2>
+            <div class="preview-actions">
+              <a id="open-remote" class="ghost-link" href="#" target="_blank" rel="noreferrer">Abrir real</a>
+              <a id="open-local" class="ghost-link" href="#" target="_blank" rel="noreferrer">Abrir clone</a>
+            </div>
+          </div>
+          <div class="preview-grid">
+            <article class="preview-pane">
+              <div class="preview-label">
+                <strong>Site real</strong>
+                <span id="remote-url">-</span>
+              </div>
+              <img id="remote-shot" class="preview-shot" alt="Screenshot do site real" hidden>
+              <div id="remote-wait" class="preview-wait">Gerando captura do site real...</div>
+              <iframe id="remote-preview" title="Referencia remota"></iframe>
+            </article>
+            <article class="preview-pane">
+              <div class="preview-label">
+                <strong>Clone local</strong>
+                <span id="local-url">-</span>
+              </div>
+              <img id="local-shot" class="preview-shot" alt="Screenshot do clone local" hidden>
+              <div id="local-wait" class="preview-wait">Aquecendo clone local...</div>
+              <iframe id="local-preview" title="Preview do clone local"></iframe>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

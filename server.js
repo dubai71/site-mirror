@@ -4,6 +4,7 @@ const path = require("path");
 const { execFile } = require("child_process");
 const http = require("http");
 const https = require("https");
+const { createZip } = require("./zip");
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, "public");
@@ -365,16 +366,6 @@ function firstDiff(a, b) {
   };
 }
 
-async function createZip(sourceDir, zipPath) {
-  if (fs.existsSync(zipPath)) fs.rmSync(zipPath, { force: true });
-  return new Promise((resolve, reject) => {
-    const script = `Compress-Archive -Path "${sourceDir}\\*" -DestinationPath "${zipPath}" -Force`;
-    execFile("powershell.exe", ["-NoProfile", "-Command", script], (error) => {
-      if (error) reject(error);
-      else resolve();
-    });
-  });
-}
 
 async function captureScreenshot(url, outPath, waitMs = 15000, minBytes = 0, attempts = 1) {
   return new Promise((resolve, reject) => {

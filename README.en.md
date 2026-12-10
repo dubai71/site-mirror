@@ -10,7 +10,7 @@ Mirrors a web page and the assets it references (CSS, JS, images, fonts) into a 
 - Rewrites references in the HTML to local files, producing an offline-browsable preview.
 - Compares the mirrored HTML with the original via normalized hash and shows the first difference when they don't match.
 - Captures screenshots of the original and the mirror side by side for visual checking (optional, uses Playwright).
-- Packages the mirror as a `.zip` download (currently Windows only, via PowerShell).
+- Packages the mirror as a `.zip` download, on any operating system.
 
 ## Running it
 
@@ -43,7 +43,6 @@ PORT=8080 npm start
 - HTML is fetched as the server delivers it, without executing JavaScript. Content that only appears after browser rendering may be missing.
 - Pages behind a login are not accessed: the tool uses no credentials or cookies of yours.
 - Cap of 260 assets per mirror and a 12s timeout per asset; failed assets are listed in the job report.
-- The `.zip` download uses PowerShell's `Compress-Archive`, so it only works on Windows. Elsewhere, use the `output/` folder directly.
 
 ## Responsible use
 

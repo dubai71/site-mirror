@@ -10,7 +10,7 @@ Espelha uma página web e os assets que ela referencia (CSS, JS, imagens, fontes
 - Reescreve as referências no HTML para os arquivos locais, gerando um preview navegável offline.
 - Compara o HTML espelhado com o original por hash normalizado e mostra a primeira diferença quando não bate.
 - Gera screenshots do site original e do espelho lado a lado para conferência visual (opcional, usa Playwright).
-- Empacota o espelho em `.zip` para download (hoje só no Windows, via PowerShell).
+- Empacota o espelho em `.zip` para download, em qualquer sistema.
 
 ## Como rodar
 
@@ -43,7 +43,6 @@ PORT=8080 npm start
 - O HTML é baixado como o servidor entrega, sem executar JavaScript. Conteúdo que só aparece depois de renderização no navegador pode ficar de fora.
 - Páginas atrás de login não são acessadas: a ferramenta não usa suas credenciais nem cookies.
 - Teto de 260 assets por espelho e timeout de 12s por asset; assets que falham são listados no relatório do job.
-- O download em `.zip` usa `Compress-Archive` do PowerShell, então só funciona no Windows. Nos outros sistemas, use a pasta `output/` direto.
 
 ## Uso responsável
 

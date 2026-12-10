@@ -1,1 +1,16 @@
-{"description":"Espelha uma página web e seus assets para backup, migração e comparação visual de sites próprios ou autorizados.","devDependencies":{"@playwright/test":"^1.60.0"},"engines":{"node":">=18"},"name":"site-mirror-cloner","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
+{
+  "description": "Espelha uma página web e seus assets para backup, migração e comparação visual de sites próprios ou autorizados.",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "site-mirror",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0",
+  "license": "MIT"
+}
